@@ -7,13 +7,12 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
-import { events, faqs, sponsors } from '@/lib/mock-data';
+import { events, faqs } from '@/lib/mock-data';
 import Countdown from '@/components/countdown';
 import EventCard from '@/components/event-card';
+import SponsorsMarquee from '@/components/sponsors-marquee';
 
 export default function Home() {
   const featuredEvents = events.slice(0, 3);
@@ -71,39 +70,7 @@ export default function Home() {
           <h2 className="mb-12 text-center font-headline text-3xl font-bold md:text-4xl">
             Our Valued Sponsors
           </h2>
-          <div className="relative w-full overflow-hidden">
-            <div className="flex animate-scroll">
-              {[...sponsors, ...sponsors].map((sponsor, index) => (
-                <div
-                  key={index}
-                  className="mx-8 flex-shrink-0"
-                  style={{ width: '160px' }}
-                >
-                  <Image
-                    src={sponsor.logoUrl}
-                    alt={sponsor.name}
-                    width={160}
-                    height={80}
-                    className="object-contain"
-                    data-ai-hint="company logo"
-                  />
-                </div>
-              ))}
-            </div>
-            <style jsx>{`
-              @keyframes scroll {
-                from {
-                  transform: translateX(0);
-                }
-                to {
-                  transform: translateX(-50%);
-                }
-              }
-              .animate-scroll {
-                animation: scroll 40s linear infinite;
-              }
-            `}</style>
-          </div>
+          <SponsorsMarquee />
         </div>
       </section>
 
