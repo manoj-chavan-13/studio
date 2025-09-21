@@ -13,8 +13,8 @@ interface EventCardProps {
 
 export default function EventCard({ event, className }: EventCardProps) {
   return (
-    <Card className={cn("flex flex-col overflow-hidden transition-all hover:shadow-xl", className)}>
-      <Link href={`/events/${event.id}`} className="group">
+    <Card className={cn("flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1", className)}>
+      <Link href={`/events/${event.id}`} className="group flex flex-col h-full">
         <div className="relative h-48 w-full overflow-hidden">
           <Image
             src={event.imageUrl}
@@ -23,19 +23,20 @@ export default function EventCard({ event, className }: EventCardProps) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={event.imageHint}
           />
+           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
           <div className="absolute top-4 left-4">
-             <Badge>{event.category}</Badge>
+             <Badge variant="secondary">{event.category}</Badge>
           </div>
         </div>
         <CardHeader>
-          <h3 className="font-headline text-xl font-bold">{event.title}</h3>
+          <h3 className="font-headline text-xl font-bold group-hover:text-primary transition-colors">{event.title}</h3>
         </CardHeader>
         <CardContent className="flex-grow">
           <p className="text-sm text-muted-foreground line-clamp-3">
             {event.description}
           </p>
         </CardContent>
-        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground">
+        <CardFooter className="flex justify-between items-center text-sm text-muted-foreground mt-auto">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4" />
             <span>

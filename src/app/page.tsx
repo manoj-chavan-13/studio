@@ -20,19 +20,20 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[60vh] min-h-[400px] w-full overflow-hidden bg-primary text-primary-foreground">
+      <section className="relative h-[70vh] min-h-[500px] w-full overflow-hidden">
+         <div className="absolute inset-0 bg-primary z-0" />
         <Image
           src="https://picsum.photos/seed/techfest-hero/1920/1080"
           alt="Tech festival"
           fill
-          className="object-cover opacity-20"
+          className="object-cover opacity-10"
           data-ai-hint="technology festival"
         />
         <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-          <h1 className="font-headline text-5xl font-bold md:text-7xl">
+          <h1 className="font-headline text-5xl font-extrabold tracking-tight text-primary-foreground md:text-7xl">
             TechFest Central
           </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl">
+          <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
             Where innovation, technology, and talent converge. Join us for an
             unforgettable experience.
           </p>
