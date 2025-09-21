@@ -30,7 +30,7 @@ export default function AdminSponsorsPage() {
   return (
     <>
       <div className="flex items-center">
-        <h1 className="text-lg font-semibold md:text-2xl font-headline">Sponsors</h1>
+        <h1 className="text-lg font-semibold md:text-2xl font-display">Sponsors</h1>
         <div className="ml-auto flex items-center gap-2">
           <Button size="sm" className="h-8 gap-1">
             <PlusCircle className="h-3.5 w-3.5" />

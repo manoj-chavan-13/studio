@@ -4,15 +4,15 @@ import Image from 'next/image';
 import { sponsors } from '@/lib/mock-data';
 
 export default function SponsorsMarquee() {
+  const allSponsors = [...sponsors, ...sponsors];
+
   return (
-    <div className="relative w-full overflow-hidden">
-      <div className="flex animate-scroll">
-        {[...sponsors, ...sponsors].map((sponsor, index) => (
-          <div
-            key={index}
-            className="mx-8 flex-shrink-0"
-            style={{ width: '160px' }}
-          >
+    <div
+      className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
+      <ul
+        className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll">
+        {allSponsors.map((sponsor, index) => (
+          <li key={index}>
             <Image
               src={sponsor.logoUrl}
               alt={sponsor.name}
@@ -21,20 +21,16 @@ export default function SponsorsMarquee() {
               className="object-contain"
               data-ai-hint="company logo"
             />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
       <style jsx global>{`
-        @keyframes scroll {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
+        @keyframes infinite-scroll {
+          from { transform: translateX(0) }
+          to { transform: translateX(-50%) }
         }
-        .animate-scroll {
-          animation: scroll 40s linear infinite;
+        .animate-infinite-scroll {
+          animation: infinite-scroll 40s linear infinite;
         }
       `}</style>
     </div>

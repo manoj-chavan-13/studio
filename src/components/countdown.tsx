@@ -59,8 +59,8 @@ export default function Countdown({ date }: { date: Date }) {
           { value: 0, label: 'Mins' },
           { value: 0, label: 'Secs' },
         ].map((unit, index) => (
-          <div key={index} className="flex flex-col items-center p-3 bg-white/10 rounded-lg min-w-[80px]">
-            <span className="font-headline text-4xl font-bold md:text-5xl text-primary-foreground">--</span>
+          <div key={index} className="flex flex-col items-center p-3 bg-white/5 rounded-lg min-w-[80px] border border-white/10">
+            <span className="font-display text-4xl font-bold md:text-5xl text-foreground">--</span>
             <span className="text-sm uppercase tracking-wider">{unit.label}</span>
           </div>
         ))}
@@ -69,10 +69,10 @@ export default function Countdown({ date }: { date: Date }) {
   }
 
   return (
-    <div className="flex justify-center gap-4 md:gap-8 text-primary-foreground/80">
+    <div className="flex justify-center gap-4 md:gap-8 text-muted-foreground">
       {timeLeft.map((unit, index) => (
-        <div key={index} className="flex flex-col items-center p-3 bg-white/10 rounded-lg min-w-[80px]">
-          <span className="font-headline text-4xl font-bold md:text-5xl text-primary-foreground">
+        <div key={index} className="flex flex-col items-center p-3 bg-white/5 rounded-lg min-w-[80px] border border-white/10">
+          <span className="font-display text-4xl font-bold md:text-5xl text-foreground">
             {unit.value.toString().padStart(2, '0')}
           </span>
           <span className="text-sm uppercase tracking-wider">{unit.label}</span>

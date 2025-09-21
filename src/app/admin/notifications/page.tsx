@@ -5,7 +5,7 @@ export default function AdminNotificationsPage() {
   return (
     <>
        <div className="flex items-center">
-        <h1 className="text-lg font-semibold md:text-2xl font-headline">Automated Notifications</h1>
+        <h1 className="text-lg font-semibold md:text-2xl font-display">Automated Notifications</h1>
       </div>
       <div className="grid gap-6 md:grid-cols-1">
         <Card>

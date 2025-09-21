@@ -25,8 +25,8 @@ export function MainNav({
       {...props}
     >
       <Link href="/" className="mr-6 flex items-center space-x-2">
-        <Icons.logo className="h-6 w-6" />
-        <span className="hidden font-bold sm:inline-block font-headline">
+        <Icons.logo className="h-6 w-6 text-primary" />
+        <span className="hidden font-bold sm:inline-block font-display text-lg">
           TechFest Central
         </span>
       </Link>

@@ -37,14 +37,14 @@ export default function AdminParticipantsPage() {
     switch (status) {
       case 'Approved':
         return (
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-green-800/20 text-green-300 border-green-700">
             <CheckCircle className="mr-1 h-3 w-3" />
             Approved
           </Badge>
         );
       case 'Pending':
         return (
-          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+          <Badge variant="secondary" className="bg-yellow-800/20 text-yellow-300 border-yellow-700">
             <Clock className="mr-1 h-3 w-3" />
             Pending
           </Badge>
@@ -62,7 +62,7 @@ export default function AdminParticipantsPage() {
   return (
     <>
       <div className="flex items-center">
-        <h1 className="text-lg font-semibold md:text-2xl font-headline">Participants</h1>
+        <h1 className="text-lg font-semibold md:text-2xl font-display">Participants</h1>
         <div className="ml-auto flex items-center gap-2">
            <DropdownMenu>
               <DropdownMenuTrigger asChild>

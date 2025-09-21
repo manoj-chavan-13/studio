@@ -5,12 +5,12 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <section className="bg-secondary border-b border-b-black/5">
-      <div className="container py-16 md:py-20 text-center">
-        <h1 className="font-headline text-4xl font-extrabold tracking-tight md:text-5xl">
+    <section className="bg-secondary border-b">
+      <div className="container py-16 md:py-24 text-center">
+        <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+        <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground">
           {description}
         </p>
       </div>

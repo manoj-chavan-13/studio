@@ -5,10 +5,11 @@ import { Icons } from "@/components/icons";
 export default function LoginPage() {
   return (
     <div className="container flex h-screen w-screen flex-col items-center justify-center">
-      <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+       <div className="absolute inset-0 bg-background z-0" />
+      <div className="relative z-10 mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
         <div className="flex flex-col space-y-2 text-center">
-          <Icons.logo className="mx-auto h-8 w-8" />
-          <h1 className="font-headline text-2xl font-semibold tracking-tight">
+          <Icons.logo className="mx-auto h-8 w-8 text-primary" />
+          <h1 className="font-display text-2xl font-semibold tracking-tight">
             Welcome back
           </h1>
           <p className="text-sm text-muted-foreground">

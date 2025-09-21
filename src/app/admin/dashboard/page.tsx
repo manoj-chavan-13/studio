@@ -89,7 +89,7 @@ export default function AdminDashboardPage() {
           </CardContent>
         </Card>
       </div>
-      <div>
+      <div className='mt-6'>
         <Card>
           <CardHeader>
             <CardTitle>Registration Overview</CardTitle>

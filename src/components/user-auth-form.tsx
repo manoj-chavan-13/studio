@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button"
 import { Loader2 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import { usePathname, useRouter } from 'next/navigation'
+import { auth } from "@/lib/firebase"
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth"
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -26,25 +28,44 @@ export default function UserAuthForm({ className, ...props }: UserAuthFormProps)
   const router = useRouter();
   const pathname = usePathname();
   const isSignUp = pathname === '/signup';
+  const [isLoading, setIsLoading] = React.useState(false);
+
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<UserAuthFormValues>({
     resolver: zodResolver(formSchema),
   });
 
   async function onSubmit(data: UserAuthFormValues) {
-    console.log(data);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: isSignUp ? "Account Created!" : "Logged In!",
-      description: isSignUp ? "Welcome to TechFest Central." : "Redirecting to your dashboard...",
-    });
-
-    router.push("/dashboard");
+    setIsLoading(true);
+    try {
+      if (isSignUp) {
+        await createUserWithEmailAndPassword(auth, data.email, data.password);
+         toast({
+          title: "Account Created!",
+          description: "Welcome to TechFest Central. Redirecting to your dashboard...",
+        });
+      } else {
+        await signInWithEmailAndPassword(auth, data.email, data.password);
+        toast({
+          title: "Logged In!",
+          description: "Redirecting to your dashboard...",
+        });
+      }
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Authentication Failed",
+        description: error.message || "An unexpected error occurred.",
+      });
+    } finally {
+        setIsLoading(false);
+    }
   }
 
   return (
@@ -60,7 +81,7 @@ export default function UserAuthForm({ className, ...props }: UserAuthFormProps)
               autoCapitalize="none"
               autoComplete="email"
               autoCorrect="off"
-              disabled={isSubmitting}
+              disabled={isLoading}
               {...register("email")}
             />
             {errors?.email && (
@@ -75,7 +96,7 @@ export default function UserAuthForm({ className, ...props }: UserAuthFormProps)
               id="password"
               placeholder="••••••••"
               type="password"
-              disabled={isSubmitting}
+              disabled={isLoading}
               {...register("password")}
             />
             {errors?.password && (
@@ -84,8 +105,8 @@ export default function UserAuthForm({ className, ...props }: UserAuthFormProps)
               </p>
             )}
           </div>
-          <Button disabled={isSubmitting}>
-            {isSubmitting && (
+          <Button disabled={isLoading}>
+            {isLoading && (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
             {isSignUp ? "Sign Up" : "Sign In"}

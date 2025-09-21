@@ -6,15 +6,11 @@ import { cn } from "@/lib/utils";
 import { Icons } from "@/components/icons";
 import {
   Bell,
-  Calendar,
   Heart,
   Home,
-  LineChart,
   Package,
   Users,
 } from "lucide-react";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
 
 interface AdminSidebarProps {
     isMobile?: boolean;
@@ -36,7 +32,7 @@ export default function AdminSidebar({ isMobile = false }: AdminSidebarProps) {
       <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
         <Link href="/admin/dashboard" className="flex items-center gap-2 font-semibold">
           <Icons.logo className="h-6 w-6 text-primary" />
-          <span className="font-headline">Admin Panel</span>
+          <span className="font-display">Admin Panel</span>
         </Link>
       </div>
       <div className="flex-1">
