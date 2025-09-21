@@ -58,10 +58,28 @@ export default function UserAuthForm({ className, ...props }: UserAuthFormProps)
       router.push("/dashboard");
     } catch (error: any) {
       console.error(error);
+      let errorMessage = "An unexpected error occurred.";
+      if (error.code) {
+        switch (error.code) {
+          case 'auth/email-already-in-use':
+            errorMessage = 'This email address is already in use by another account.';
+            break;
+          case 'auth/user-not-found':
+          case 'auth/wrong-password':
+          case 'auth/invalid-credential':
+             errorMessage = 'Invalid email or password. Please try again.';
+            break;
+          case 'auth/weak-password':
+            errorMessage = 'The password is too weak. Please use at least 6 characters.';
+            break;
+          default:
+            errorMessage = error.message;
+        }
+      }
       toast({
         variant: "destructive",
         title: "Authentication Failed",
-        description: error.message || "An unexpected error occurred.",
+        description: errorMessage,
       });
     } finally {
         setIsLoading(false);
