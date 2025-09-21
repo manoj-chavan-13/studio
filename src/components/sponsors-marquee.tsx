@@ -24,7 +24,7 @@ export default function SponsorsMarquee() {
           </div>
         ))}
       </div>
-      <style jsx>{`
+      <style jsx global>{`
         @keyframes scroll {
           from {
             transform: translateX(0);

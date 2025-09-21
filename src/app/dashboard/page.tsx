@@ -17,7 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/page-header';
 import { events, userRegistrations } from '@/lib/mock-data';
-import { CheckCircle, Clock, XCircle } from 'lucide-react';
+import { CheckCircle, Clock, XCircle, Users } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -137,4 +137,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-import { Users } from 'lucide-react';
